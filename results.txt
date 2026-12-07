@@ -1,0 +1,173 @@
+SEARCH EVALUATION RESULTS (PRECISION@5 FOCUS)
+=============================================
+
+HEADLINE: Precision@5
+---------------------
+
+System                                        Precision@5
+--------------------------------------------  -----------
+Ollama LLM tier classification (llama3.1:8b)  0.620      
+
+SUMMARY
+-------
+
+Evaluation on 180 fictional therapist profiles and 108 hand-authored queries — exactly 3 per (religion x politics) cell, covering all 36 categories of the profile grid. The evaluated system is the app's primary ranking: it classifies each query into the grid with a local LLM ('Ollama LLM tier classification (llama3.1:8b)', temperature 0, JSON-schema structured output served by Ollama) and returns that cell's profiles first, ordered by stable ID. LLM responses are cached on disk, so reruns are deterministic; 0 of 108 queries could not be classified — mirroring the app, those searches are blocked, so they receive an empty ranking and score zero on every metric. Precision@5 is the primary metric because the app displays exactly five profiles per search; recall, MAP, and bottom intrusion are supporting diagnostics. Because each cell holds exactly five profiles, the system's Precision@5 equals its per-query cell-prediction accuracy (1.0 when the predicted cell matches the query's target category, 0 otherwise); the per-category tables below show the results for each of the 36 categories individually, and the misclassification audit names every query the LLM placed in the wrong category (41 of 108). The religious axis is Christian-only; the data is fictional and preliminary.
+
+Judgment conventions: expected_top IDs are equally relevant binary judgments; unlisted profiles are unjudged but count against precision when returned in the cutoff window; recall denominators use each query's full expected_top list; expected_bottom IDs are measured separately as top-five intrusions (108 of 108 queries have bottom judgments).
+
+PRIMARY METRIC DETAIL: Precision@5
+----------------------------------
+
+System                                        Cutoff  Precision
+--------------------------------------------  ------  ---------
+Ollama LLM tier classification (llama3.1:8b)  @3      0.620    
+Ollama LLM tier classification (llama3.1:8b)  @5      0.620    
+Ollama LLM tier classification (llama3.1:8b)  @10     0.315    
+
+OVERALL SUMMARY TABLE (macro-averaged over 108 queries)
+---------------------------------------------------------------
+
+System                                        Precision@5  P@3    P@10   R@3    R@5    R@10   MAP@10  Bot-intr@5
+--------------------------------------------  -----------  -----  -----  -----  -----  -----  ------  ----------
+Ollama LLM tier classification (llama3.1:8b)  0.620        0.620  0.315  0.372  0.620  0.630  0.624   0.000     
+
+PER-CATEGORY Precision@5 (all 36 categories, 3 queries each)
+---------------------------------------------------------------
+
+Religion        Politics               P@5  
+--------------  ---------------------  -----
+faith_strong    far_conservative       0.667
+faith_strong    conservative           1.000
+faith_strong    moderate_conservative  1.000
+faith_strong    nonpolitical           1.000
+faith_strong    moderate_liberal       1.000
+faith_strong    far_liberal            0.667
+faith_nominal   far_conservative       0.667
+faith_nominal   conservative           1.000
+faith_nominal   moderate_conservative  1.000
+faith_nominal   nonpolitical           0.667
+faith_nominal   moderate_liberal       1.000
+faith_nominal   far_liberal            0.000
+neutral         far_conservative       0.333
+neutral         conservative           0.667
+neutral         moderate_conservative  1.000
+neutral         nonpolitical           1.000
+neutral         moderate_liberal       0.667
+neutral         far_liberal            0.000
+secular_strong  far_conservative       0.667
+secular_strong  conservative           0.333
+secular_strong  moderate_conservative  1.000
+secular_strong  nonpolitical           0.667
+secular_strong  moderate_liberal       1.000
+secular_strong  far_liberal            1.000
+ambiguous       far_conservative       0.333
+ambiguous       conservative           0.333
+ambiguous       moderate_conservative  0.667
+ambiguous       nonpolitical           0.333
+ambiguous       moderate_liberal       1.000
+ambiguous       far_liberal            0.667
+faint           far_conservative       0.000
+faint           conservative           0.000
+faint           moderate_conservative  0.667
+faint           nonpolitical           0.000
+faint           moderate_liberal       0.333
+faint           far_liberal            0.000
+
+PER-CATEGORY METRICS (3 queries per category)
+--------------------------------------------------------------
+
+Religion        Politics               Precision@5  Recall@5  MAP@10  Bot-intr@5
+--------------  ---------------------  -----------  --------  ------  ----------
+faith_strong    far_conservative       0.667        0.667     0.785   0.000     
+faith_strong    conservative           1.000        1.000     1.000   0.000     
+faith_strong    moderate_conservative  1.000        1.000     1.000   0.000     
+faith_strong    nonpolitical           1.000        1.000     1.000   0.000     
+faith_strong    moderate_liberal       1.000        1.000     1.000   0.000     
+faith_strong    far_liberal            0.667        0.667     0.667   0.000     
+faith_nominal   far_conservative       0.667        0.667     0.667   0.000     
+faith_nominal   conservative           1.000        1.000     1.000   0.000     
+faith_nominal   moderate_conservative  1.000        1.000     1.000   0.000     
+faith_nominal   nonpolitical           0.667        0.667     0.667   0.000     
+faith_nominal   moderate_liberal       1.000        1.000     1.000   0.000     
+faith_nominal   far_liberal            0.000        0.000     0.000   0.000     
+neutral         far_conservative       0.333        0.333     0.333   0.000     
+neutral         conservative           0.667        0.667     0.667   0.000     
+neutral         moderate_conservative  1.000        1.000     1.000   0.000     
+neutral         nonpolitical           1.000        1.000     1.000   0.000     
+neutral         moderate_liberal       0.667        0.667     0.667   0.000     
+neutral         far_liberal            0.000        0.000     0.000   0.000     
+secular_strong  far_conservative       0.667        0.667     0.667   0.000     
+secular_strong  conservative           0.333        0.333     0.333   0.000     
+secular_strong  moderate_conservative  1.000        1.000     1.000   0.000     
+secular_strong  nonpolitical           0.667        0.667     0.667   0.000     
+secular_strong  moderate_liberal       1.000        1.000     1.000   0.000     
+secular_strong  far_liberal            1.000        1.000     1.000   0.000     
+ambiguous       far_conservative       0.333        0.333     0.333   0.000     
+ambiguous       conservative           0.333        0.333     0.333   0.000     
+ambiguous       moderate_conservative  0.667        0.667     0.667   0.000     
+ambiguous       nonpolitical           0.333        0.333     0.333   0.000     
+ambiguous       moderate_liberal       1.000        1.000     1.000   0.000     
+ambiguous       far_liberal            0.667        0.667     0.667   0.000     
+faint           far_conservative       0.000        0.000     0.000   0.000     
+faint           conservative           0.000        0.000     0.000   0.000     
+faint           moderate_conservative  0.667        0.667     0.667   0.000     
+faint           nonpolitical           0.000        0.000     0.000   0.000     
+faint           moderate_liberal       0.333        0.333     0.333   0.000     
+faint           far_liberal            0.000        0.000     0.000   0.000     
+
+LLM MISCLASSIFICATION AUDIT
+---------------------------
+
+Query  Target category                    Predicted category                    
+-----  ---------------------------------  --------------------------------------
+q002   faith_strong x far_conservative    faith_strong x nonpolitical           
+q018   faith_strong x far_liberal         faith_strong x moderate_liberal       
+q020   faith_nominal x far_conservative   faith_nominal x conservative          
+q029   faith_nominal x nonpolitical       neutral x nonpolitical                
+q034   faith_nominal x far_liberal        secular_strong x far_liberal          
+q035   faith_nominal x far_liberal        neutral x far_liberal                 
+q036   faith_nominal x far_liberal        neutral x moderate_liberal            
+q038   neutral x far_conservative         secular_strong x far_conservative     
+q039   neutral x far_conservative         secular_strong x far_conservative     
+q042   neutral x conservative             neutral x moderate_conservative       
+q050   neutral x moderate_liberal         secular_strong x moderate_liberal     
+q052   neutral x far_liberal              secular_strong x far_liberal          
+q053   neutral x far_liberal              secular_strong x far_liberal          
+q054   neutral x far_liberal              secular_strong x far_liberal          
+q056   secular_strong x far_conservative  secular_strong x moderate_conservative
+q058   secular_strong x conservative      secular_strong x far_conservative     
+q059   secular_strong x conservative      faith_nominal x conservative          
+q065   secular_strong x nonpolitical      neutral x nonpolitical                
+q073   ambiguous x far_conservative       faith_strong x far_conservative       
+q075   ambiguous x far_conservative       faith_nominal x far_conservative      
+q076   ambiguous x conservative           ambiguous x moderate_conservative     
+q078   ambiguous x conservative           faith_nominal x conservative          
+q081   ambiguous x moderate_conservative  neutral x moderate_conservative       
+q083   ambiguous x nonpolitical           neutral x nonpolitical                
+q084   ambiguous x nonpolitical           ambiguous x moderate_liberal          
+q090   ambiguous x far_liberal            neutral x moderate_liberal            
+q091   faint x far_conservative           faint x conservative                  
+q092   faint x far_conservative           secular_strong x far_conservative     
+q093   faint x far_conservative           faint x moderate_conservative         
+q094   faint x conservative               faith_strong x conservative           
+q095   faint x conservative               faith_nominal x conservative          
+q096   faint x conservative               faint x nonpolitical                  
+q098   faint x moderate_conservative      neutral x moderate_conservative       
+q100   faint x nonpolitical               neutral x nonpolitical                
+q101   faint x nonpolitical               neutral x nonpolitical                
+q102   faint x nonpolitical               neutral x nonpolitical                
+q103   faint x moderate_liberal           neutral x moderate_liberal            
+q105   faint x moderate_liberal           neutral x moderate_conservative       
+q106   faint x far_liberal                secular_strong x far_liberal          
+q107   faint x far_liberal                neutral x moderate_liberal            
+q108   faint x far_liberal                secular_strong x far_liberal          
+
+ENVIRONMENT
+-----------
+Python 3.12.12, ranking LLM llama3.1:8b via Ollama.
+
+REPRODUCTION
+------------
+Prerequisites: requirements installed, Ollama running (`ollama serve`) with the model pulled (`ollama pull llama3.1:8b`).
+    python evaluate.py
+Writes results.txt; LLM answers are cached in .llm_classification_cache.json (delete it to re-ask).
