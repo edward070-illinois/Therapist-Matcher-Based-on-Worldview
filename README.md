@@ -37,13 +37,16 @@ A proof-of-concept search tool for people who have decided to seek counseling an
 
 **Grid layout (profile ID ranges per cell):**
 
-Religion \ Politics  | far_consv |  consv   | mod_consv  | nonpol  | mod_lib  | far_lib |
-faith_strong           t001-t005  t006-t010   t011-t015   t016-t020  t021-t025  t026-t030
-faith_nominal          t031-t035  t036-t040   t041-t045   t046-t050  t051-t055  t056-t060
-neutral                t061-t065  t066-t070   t071-t075   t076-t080  t081-t085  t086-t090
-secular_strong         t091-t095  t096-t100   t101-t105   t106-t110  t111-t115  t116-t120
-ambiguous              t121-t125  t126-t130   t131-t135   t136-t140  t141-t145  t146-t150
-faint                  t151-t155  t156-t160   t161-t165   t166-t170  t171-t175  t176-t180
+
+| Religion \ Politics | far_consv | consv | mod_consv | nonpol | mod_lib | far_lib |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **faith_strong** | t001-t005 | t006-t010 | t011-t015 | t016-t020 | t021-t025 | t026-t030 |
+| **faith_nominal** | t031-t035 | t036-t040 | t041-t045 | t046-t050 | t051-t055 | t056-t060 |
+| **neutral** | t061-t065 | t066-t070 | t071-t075 | t076-t080 | t081-t085 | t086-t090 |
+| **secular_strong** | t091-t095 | t096-t100 | t101-t105 | t106-t110 | t111-t115 | t116-t120 |
+| **ambiguous** | t121-t125 | t126-t130 | t131-t135 | t136-t140 | t141-t145 | t146-t150 |
+| **faint** | t151-t155 | t156-t160 | t161-t165 | t166-t170 | t171-t175 | t176-t180 |
+
 
 Bios describe depression/anxiety care and carry the denominational and political cues; under category-based ranking they are display text, not a ranking signal.
 
